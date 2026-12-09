@@ -371,3 +371,14 @@ func TestRegistryInstalledLayerCountAndAnnotatedTopLevelMismatch(t *testing.T) {
 		t.Fatalf("layer limit not enforced: %v", err)
 	}
 }
+
+// A single-layer Rust toolchain image (610 MiB compressed, about 2.2 GiB
+// unpacked) must stay readable.
+func TestInstalledLayerLimitsFitToolchainImages(t *testing.T) {
+	if MaxCompressedLayerBytes < 1<<30 || MaxUncompressedLayerBytes < 4<<30 {
+		t.Fatalf("per-layer limits %d/%d are below 1 GiB/4 GiB", MaxCompressedLayerBytes, MaxUncompressedLayerBytes)
+	}
+	if MaxCompressedLayerBytes > MaxImageCompressedBytes || MaxUncompressedLayerBytes > MaxImageUncompressedBytes {
+		t.Fatal("a per-layer limit exceeds its whole-image limit")
+	}
+}
