@@ -20,10 +20,10 @@ import (
 	"lupetto/internal/wolfi"
 )
 
+// A toolchain image (Rust with clang and lld) has one 610 MiB layer that
+// unpacks to about 2.2 GiB, so a layer may use half of the image budgets.
 const (
-	MaxLayers = 128
-	// A toolchain image (Rust with clang and lld) has one 610 MiB layer that
-	// unpacks to about 2.2 GiB.
+	MaxLayers                       = 128
 	MaxCompressedLayerBytes   int64 = 1 << 30
 	MaxUncompressedLayerBytes int64 = 4 << 30
 	MaxImageCompressedBytes   int64 = 2 << 30
