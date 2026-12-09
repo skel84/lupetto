@@ -2,6 +2,14 @@
 
 User-visible changes to the `lupetto` CLI, `lupetto-explorer`, and the combined container. Releases are git tags `vX.Y.Z`; the [release workflow](.github/workflows/release.yml) publishes the combined Explorer image for each tag.
 
+## v0.5.2 (2026-12-09)
+
+Raises the per-layer limits `status` and `inspect` apply when they read an image's installed APKs. See the [release notes](docs/release-notes/v0.5.2.md).
+
+### Fixed
+
+- `status` and `inspect` read layers of up to 1 GiB compressed and 4 GiB uncompressed (were 512 MiB and 2 GiB). A Rust toolchain image with clang and lld (one 610 MiB layer, about 2.2 GiB unpacked) was reported as `error` with `installed layer validation failed`, so its selector tag was never set and the track was never rebuilt. The whole-image limits (2 GiB compressed, 8 GiB uncompressed) are unchanged.
+
 ## v0.5.1 (2026-11-26)
 
 Security update of the toolchain, Go dependencies, and container base. Behaviour, records, and the products-file format are unchanged from v0.5.0. See the [release notes](docs/release-notes/v0.5.1.md).
