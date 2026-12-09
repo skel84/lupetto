@@ -205,7 +205,7 @@ Contract: [dashboard decision](decisions.md#registry-comparison-dashboard-user-a
 **v0.5.2 installed-layer limits** ([changelog](../CHANGELOG.md), [release notes](release-notes/v0.5.2.md)):
 
 - [x] `status` and `inspect` accept layers up to 1 GiB compressed and 4 GiB uncompressed. Proof: `go test ./...`, and `status --arch x86_64` against a real 610 MiB Rust toolchain layer that v0.5.1 rejected now reports the track `current` with 74 installed APKs, peak RSS about 214 MB.
-- [ ] Tag `v0.5.2` and let the release workflow publish it.
+- [x] Tag `v0.5.2` and let the release workflow publish it. Workflow run `48344392175` succeeded, `ghcr.io/skel84/lupetto@sha256:f0a5168b…008b` verifies keylessly for exactly `release.yml@refs/tags/v0.5.2`, and the GitHub release is published ([evidence](verification.md#v052-release-2026-12-09)).
 
 ### 4. Add Explorer as an optional application
 

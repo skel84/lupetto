@@ -1815,3 +1815,17 @@ Pull request #2 ([Go, dependencies, and container base](release-notes/v0.5.1.md)
 | `grype registry:ghcr.io/skel84/lupetto@sha256:c80df207…` | No match for CVE-2026-111497 or GO-2026-6888 (v0.5.0: the three `libbrotli*` 1.2.0-r5 packages and `andybalholm/brotli` v1.2.0). Critical 12, high 87 (v0.5.0: 19, 111), all in the pinned `docker-cli`, apko, and Cosign binaries and packages. |
 
 `gh release create v0.5.1 --verify-tag --title "lupetto v0.5.1" --latest` published the [GitHub release](https://github.com/skel84/lupetto/releases/tag/v0.5.1) with `docs/release-notes/v0.5.1.md` as its body, its relative link rewritten to the tagged file.
+
+## v0.5.2 release (2026-12-09)
+
+Pull request #4 ([installed-layer limits](release-notes/v0.5.2.md)) was squash-merged to `main` as `f89e650`, and the annotated tag `v0.5.2` ("lupetto v0.5.2") was pushed on that commit. Before the merge, `go vet -composites=false ./...` and `go test ./...` passed with Go 1.27.4, and a locally built CLI reported the live `platform-images/base/rust-1.100` track (one 610 MiB layer) `current` where v0.5.1 reported `error` (`installed layer validation failed`).
+
+| Check | Observed result |
+| --- | --- |
+| Release workflow run `48344392175` (tag push `v0.5.2`) | Completed `success`. |
+| `docker buildx imagetools inspect ghcr.io/skel84/lupetto:v0.5.2` | `sha256:f0a5168bfdc19c873f224c93a40696c1861cf2edaaff6dc47f3bac898686008b`; its `linux/amd64` manifest is `sha256:78831d1f756f3a32e29ab6b0ccfff816f4a05e1a53b4ed9eee3f26dd748751b7`. |
+| `cosign verify` with identity `https://github.com/skel84/lupetto/.github/workflows/release.yml@refs/tags/v0.5.2` and issuer `https://token.actions.githubusercontent.com` | Exit 0; claims validated, transparency-log entry verified offline. |
+| `cosign verify-attestation --type openvex` with the same identity | Exit 0. |
+| Published container: `lupetto status --arch x86_64` for `rust-1.100` `1.100` against `harbor.mgmt-cicd.connectedcare.io/platform-images/base` | `current`, 74 installed APKs. |
+
+`gh release create v0.5.2 --verify-tag --title "lupetto v0.5.2" --latest` published the [GitHub release](https://github.com/skel84/lupetto/releases/tag/v0.5.2) with `docs/release-notes/v0.5.2.md` as its body, its relative link rewritten to the tagged file.
