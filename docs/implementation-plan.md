@@ -200,7 +200,12 @@ Contract: [dashboard decision](decisions.md#registry-comparison-dashboard-user-a
 **v0.5.1 security update** ([changelog](../CHANGELOG.md), [release notes](release-notes/v0.5.1.md)):
 
 - [x] Go 1.27.4, updated Go dependencies, and a current Wolfi container base; `govulncheck ./...` reports only GO-2026-6905 at symbol level (`github.com/blakesmith/ar`, no fixed version).
-- [ ] Tag `v0.5.1` and let the release workflow publish it.
+- [x] Tag `v0.5.1` and let the release workflow publish it ([evidence](verification.md#v051-release-2026-11-26)).
+
+**v0.5.2 installed-layer limits** ([changelog](../CHANGELOG.md), [release notes](release-notes/v0.5.2.md)):
+
+- [x] `status` and `inspect` accept layers up to 1 GiB compressed and 4 GiB uncompressed. Proof: `go test ./...`, and `status --arch x86_64` against a real 610 MiB Rust toolchain layer that v0.5.1 rejected now reports the track `current` with 74 installed APKs, peak RSS about 214 MB.
+- [ ] Tag `v0.5.2` and let the release workflow publish it.
 
 ### 4. Add Explorer as an optional application
 
