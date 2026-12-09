@@ -21,7 +21,7 @@ import (
 )
 
 const (
-	MaxLayers                       = 128
+	MaxLayers = 128
 	// A toolchain image (Rust with clang and lld) has one 610 MiB layer that
 	// unpacks to about 2.2 GiB.
 	MaxCompressedLayerBytes   int64 = 1 << 30
